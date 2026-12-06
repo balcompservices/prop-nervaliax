@@ -1,0 +1,195 @@
+{
+  "hero": {
+    "widths": [
+      1024,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "hero-movil": {
+    "widths": [
+      600,
+      762
+    ],
+    "width": 762,
+    "height": 941
+  },
+  "destacado-cocina": {
+    "widths": [
+      480,
+      640,
+      800
+    ],
+    "width": 800,
+    "height": 364
+  },
+  "destacado-bano": {
+    "widths": [
+      480,
+      640,
+      800
+    ],
+    "width": 800,
+    "height": 364
+  },
+  "destacado-salon": {
+    "widths": [
+      480,
+      640,
+      800
+    ],
+    "width": 800,
+    "height": 364
+  },
+  "servicio-reformas-integrales": {
+    "widths": [
+      768,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "servicio-banos": {
+    "widths": [
+      768,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "servicio-cocina": {
+    "widths": [
+      768,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "servicio-electricidad": {
+    "widths": [
+      768,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "servicio-fontaneria": {
+    "widths": [
+      768,
+      1280,
+      1671
+    ],
+    "width": 1671,
+    "height": 941
+  },
+  "proyecto-instalacion-electrica-1": {
+    "widths": [
+      480,
+      768,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "proyecto-instalacion-electrica-2": {
+    "widths": [
+      480,
+      768,
+      1280,
+      1671
+    ],
+    "width": 1671,
+    "height": 941
+  },
+  "proyecto-cocina-moderna-1": {
+    "widths": [
+      480,
+      768,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "proyecto-cocina-moderna-2": {
+    "widths": [
+      480,
+      768,
+      1280,
+      1671
+    ],
+    "width": 1671,
+    "height": 941
+  },
+  "proyecto-bano-minimalista-1": {
+    "widths": [
+      480,
+      768,
+      1199
+    ],
+    "width": 1199,
+    "height": 1312
+  },
+  "proyecto-bano-minimalista-2": {
+    "widths": [
+      480,
+      768,
+      1199
+    ],
+    "width": 1199,
+    "height": 1312
+  },
+  "proyecto-salon-diafano-1": {
+    "widths": [
+      480,
+      768,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "proyecto-salon-diafano-2": {
+    "widths": [
+      480,
+      768,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "nosotros": {
+    "widths": [
+      768,
+      1280,
+      1672
+    ],
+    "width": 1672,
+    "height": 941
+  },
+  "contacto": {
+    "widths": [
+      768,
+      1083
+    ],
+    "width": 1083,
+    "height": 1452
+  },
+  "logo": {
+    "widths": [
+      180,
+      360,
+      540
+    ],
+    "width": 540,
+    "height": 95
+  }
+}

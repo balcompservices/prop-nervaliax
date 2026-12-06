@@ -1,0 +1,527 @@
+/* HERO — Figma frame 17:47 (1440 × 900). */
+.hero {
+  position: relative;
+  height: calc(900 * var(--u));
+  overflow: clip;
+  background: var(--c-bg);
+  color: var(--c-white);
+}
+
+/* Entrance: same rise / masked-line / rule motion as the rest of the site, but
+   as CSS animations, so it plays as soon as the prerendered HTML and CSS are
+   in — the hero (LCP area) never waits for JavaScript to become visible.
+   Kept tighter than the in-page reveals: browsers only count a faded-in
+   element as painted once its fade ends, so a long intro delays LCP. */
+.hero .reveal,
+.hero .reveal-line > span,
+.hero .reveal-rule {
+  transition: none;
+  animation-duration: 850ms;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--i, 0) * 60ms + 60ms);
+}
+
+.hero .reveal {
+  animation-name: hero-intro-rise;
+}
+
+.hero .reveal-line > span {
+  animation-name: hero-intro-line;
+  animation-duration: 950ms;
+}
+
+.hero .reveal-rule {
+  animation-name: hero-intro-rule;
+  animation-duration: 1000ms;
+}
+
+@keyframes hero-intro-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-shift), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-intro-line {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes hero-intro-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------ Background --- */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: hero-media-in 2600ms var(--ease-out) both;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Barely perceptible ambient drift once the entrance has settled. */
+  animation: hero-drift 26s var(--ease-in-out) 2600ms infinite alternate;
+  will-change: transform;
+}
+
+@keyframes hero-media-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.035) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+/* Figma EFFECT layers: 10% veil, left gradient (635 wide), top gradient (260 tall). */
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 35.034%, rgba(0, 0, 0, 0.15) 65.065%, rgba(0, 0, 0, 0) 100%)
+      top left / 100% calc(260 * var(--u)) no-repeat,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.5) 35.034%, rgba(0, 0, 0, 0.35) 65.065%, rgba(0, 0, 0, 0) 100%)
+      top left / calc(635 * var(--u)) 100% no-repeat,
+    linear-gradient(180deg, transparent 88%, rgba(20, 25, 35, 0.28) 100%),
+    rgba(0, 0, 0, 0.1);
+}
+
+/* --------------------------------------------------------------- Content --- */
+.hero__content {
+  position: absolute;
+  left: calc(95 * var(--u));
+  top: calc(195 * var(--u));
+  width: calc(540 * var(--u));
+}
+
+.hero__eyebrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(50 * var(--u));
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--fs-label);
+  line-height: calc(15 * var(--u));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero__rule {
+  position: absolute;
+  left: calc(233 * var(--u));
+  top: calc(25 * var(--u));
+  width: calc(300 * var(--u));
+  height: 1px;
+  background: var(--rule-amber);
+}
+
+.hero__title {
+  margin-top: calc(14 * var(--u));
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: var(--fs-display);
+  line-height: 1.12;
+  letter-spacing: calc(-1 * var(--u));
+  color: var(--c-text);
+  text-shadow: 2px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.hero__lead {
+  margin-top: calc(23.5 * var(--u));
+  width: calc(310 * var(--u));
+  font-family: var(--f-body);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--c-gray);
+}
+
+.hero__cta {
+  position: absolute;
+  left: calc(4 * var(--u));
+  top: calc(392 * var(--u));
+}
+
+/* ------------------------------------------------------ Featured strip --- */
+.hero__featured {
+  position: absolute;
+  left: calc(99 * var(--u));
+  right: calc(83 * var(--u));
+  top: calc(677 * var(--u));
+}
+
+.hero__featured-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(25 * var(--u));
+}
+
+.hero__featured-controls {
+  display: flex;
+  align-items: center;
+}
+
+.hero__featured-rule {
+  width: calc(100 * var(--u));
+  height: 2px;
+  background: var(--rule-amber);
+}
+
+.hero__featured-count {
+  width: calc(25 * var(--u));
+  margin: 0 calc(21 * var(--u)) 0 calc(16 * var(--u));
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: var(--fs-label);
+  line-height: calc(15 * var(--u));
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hero__featured-controls .btn-circle + .btn-circle {
+  margin-left: calc(10 * var(--u));
+}
+
+.hero__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(29 * var(--u));
+  margin-top: calc(15 * var(--u));
+}
+
+.hero-card {
+  position: relative;
+  display: block;
+  height: calc(150 * var(--u));
+  border-radius: calc(20 * var(--u));
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.hero-card__media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  transition:
+    transform 1400ms var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out);
+}
+
+.hero-card__img.is-entering {
+  animation: card-img-in 900ms var(--ease-out) both;
+  animation-delay: calc(var(--slot) * 90ms);
+}
+
+@keyframes card-img-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+.hero-card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 25, 35, 0) 0%, rgba(20, 25, 35, 0.25) 50%, rgba(20, 25, 35, 0.5) 100%);
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.hero-card__text {
+  position: absolute;
+  left: calc(19 * var(--u));
+  top: calc(92 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  font-family: var(--f-display);
+  color: var(--c-white);
+  line-height: calc(15 * var(--u));
+  white-space: nowrap;
+}
+
+.hero-card__text[data-animate] {
+  animation: text-swap-in 700ms var(--ease-out) both;
+  animation-delay: calc(var(--slot) * 90ms + 120ms);
+}
+
+.hero-card__title {
+  font-weight: 500;
+  font-size: var(--fs-card);
+}
+
+.hero-card__subtitle {
+  font-weight: 300;
+  font-size: var(--fs-small);
+}
+
+.hero-card__btn {
+  position: absolute;
+  right: calc(20 * var(--u));
+  bottom: calc(14 * var(--u));
+  --size: 32;
+}
+
+.hero-card:hover .hero-card__img:not(.is-leaving) {
+  transform: scale(1.06);
+  opacity: 0.95;
+}
+
+.hero-card:hover {
+  transform: translateY(calc(-4 * var(--u)));
+}
+
+.hero-card:hover .hero-card__btn {
+  background-color: rgba(217, 119, 6, 0.9);
+}
+
+/* Shared text swap keyframes (also used by Services / Projects). */
+@keyframes text-swap-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+/* ------------------------------------------------- Scroll-out transition --- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__media img {
+      animation:
+        hero-drift 26s var(--ease-in-out) 2600ms infinite alternate;
+    }
+
+    .hero__content,
+    .hero__featured {
+      animation: hero-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+    }
+
+    .hero__media {
+      animation:
+        hero-media-in 2600ms var(--ease-out) both,
+        hero-media-exit linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes hero-exit {
+  to {
+    opacity: 0.15;
+    transform: translate3d(0, -8%, 0);
+  }
+}
+
+@keyframes hero-media-exit {
+  to {
+    transform: translate3d(0, 14%, 0);
+  }
+}
+
+/* -------------------------------------------------- Tablet & mobile ------ */
+@media (max-width: 1023.98px), (max-height: 559.98px) {
+  .hero {
+    height: auto;
+    min-height: max(100svh, 680px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 112px var(--gutter) 28px;
+  }
+
+  /* Landscape phones / tablets: full frame, kitchen island in view. */
+  .hero__media img {
+    object-position: 50% 50%;
+  }
+
+  .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 28%),
+      linear-gradient(0deg, rgba(20, 25, 35, 0.92) 0%, rgba(20, 25, 35, 0.6) 38%, rgba(20, 25, 35, 0.15) 70%),
+      rgba(0, 0, 0, 0.12);
+  }
+
+  .hero__content,
+  .hero__featured {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+
+  .hero__eyebrow {
+    height: auto;
+    gap: 16px;
+  }
+
+  .hero__rule {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: 1;
+    max-width: 160px;
+  }
+
+  .hero__title {
+    margin-top: 18px;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__lead {
+    margin-top: 18px;
+    width: auto;
+    max-width: 34ch;
+  }
+
+  .hero__cta {
+    position: relative;
+    left: auto;
+    top: auto;
+    align-self: flex-start;
+    margin-top: 28px;
+  }
+
+  .hero__featured {
+    margin-top: 44px;
+  }
+
+  .hero__featured-head {
+    height: 25px;
+  }
+
+  .hero__featured-controls {
+    display: none;
+  }
+
+  .hero__cards {
+    margin: 14px calc(-1 * var(--gutter)) 0;
+    padding: 0 var(--gutter);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 320px);
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .hero__cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero__cards > li {
+    scroll-snap-align: start;
+  }
+
+  .hero-card {
+    height: 132px;
+    border-radius: 16px;
+  }
+
+  .hero-card__text {
+    left: 16px;
+    top: auto;
+    bottom: 18px;
+    gap: 6px;
+    line-height: 1.2;
+  }
+
+  .hero-card__btn {
+    --size: 34;
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* Portrait phones receive the pre-cropped "hero-movil" image (centred on the island). */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero__media img {
+    object-position: 50% 50%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero {
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-bottom: 36px;
+  }
+
+  .hero__cards {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .reveal,
+  .hero .reveal-line > span,
+  .hero .reveal-rule {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero__media,
+  .hero__media img,
+  .hero-card__img.is-entering,
+  .hero-card__text[data-animate] {
+    animation: none;
+  }
+
+  .hero-card:hover {
+    transform: none;
+  }
+}

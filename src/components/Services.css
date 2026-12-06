@@ -1,0 +1,390 @@
+/* SERVICES — Figma frame 18:12 (1440 × 900). */
+.services {
+  position: relative;
+  height: calc(900 * var(--u));
+  overflow: clip;
+  background: var(--c-bg-section);
+  isolation: isolate;
+  --fs-index: clamp(64px, calc(120 * var(--u)), 172px);
+}
+
+/* SERVICES.EFFECT: blurred radial light (slate → transparent) above the intro. */
+.services__glow {
+  position: absolute;
+  left: calc(-113 * var(--u));
+  top: calc(-656 * var(--u));
+  width: calc(1000 * var(--u));
+  height: calc(1000 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(
+    62% 50% at 50% 100%,
+    rgba(71, 85, 105, 0.55) 0%,
+    rgba(38, 55, 70, 0.4) 50%,
+    rgba(71, 85, 105, 0.2) 75%,
+    rgba(26, 71, 85, 0.12) 88%,
+    rgba(20, 25, 35, 0) 100%
+  );
+  filter: blur(calc(60 * var(--u)));
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ----------------------------------------------------- SERVICES.PICTURE --- */
+/* Box = the full 1440 × 900 frame anchored right, so the mask gradient below
+   matches Figma's Ellipse 4 (alpha 1 → 0.4 → 0.15 → 0.05 → 0, top-right to bottom-left). */
+.services__picture {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(1440 * var(--u));
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(233.5deg, #000 23.4%, rgba(0, 0, 0, 0.4) 32.3%, rgba(0, 0, 0, 0.15) 38.2%, rgba(0, 0, 0, 0.05) 44.1%, transparent 52.9%);
+  mask-image: linear-gradient(233.5deg, #000 23.4%, rgba(0, 0, 0, 0.4) 32.3%, rgba(0, 0, 0, 0.15) 38.2%, rgba(0, 0, 0, 0.05) 44.1%, transparent 52.9%);
+}
+
+.services__picture-mask {
+  position: absolute;
+  left: calc(476 * var(--u));
+  top: 0;
+  width: calc(964 * var(--u));
+  height: 100%;
+  overflow: hidden;
+}
+
+.services__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.services__picture[data-dir='-1'] {
+  --dir: -1;
+}
+
+/* Crossfade states (useCrossfade): a new image stays invisible until decoded. */
+.services__img.is-pending,
+.services__img.is-preload {
+  opacity: 0;
+}
+
+.services__img.is-preload {
+  pointer-events: none;
+}
+
+.services__img.is-entering {
+  animation: services-img-in 1500ms var(--ease-out) both;
+}
+
+.services__img.is-leaving {
+  animation: services-img-out 1500ms var(--ease-in-out) both;
+}
+
+@keyframes services-img-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08) translate3d(calc(var(--dir, 1) * 1.5%), 0, 0);
+  }
+}
+
+@keyframes services-img-out {
+  to {
+    transform: scale(1.03);
+  }
+}
+
+.services__picture-fade {
+  display: none;
+}
+
+.is-revealed .services__picture-mask {
+  animation: services-picture-in 1600ms var(--ease-out) both;
+}
+
+@keyframes services-picture-in {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(40 * var(--u)), 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------- Stage --- */
+.services__stage {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(840 * var(--u));
+}
+
+.services__intro {
+  position: absolute;
+  left: calc(105 * var(--u));
+  top: calc(247 * var(--u));
+  /* One column as wide as its widest item (the number): the number and the
+     hairlines below it share the same centre; the label keeps its left edge. */
+  display: grid;
+  justify-items: center;
+  width: max-content;
+}
+
+.services__intro .label {
+  justify-self: start;
+  height: calc(24 * var(--u));
+  gap: calc(13 * var(--u));
+}
+
+.services__number-wrap {
+  margin-top: calc(4 * var(--u));
+}
+
+/* Service.Number: large thin numerals (Figma: 128px), the anchor of the section. */
+.services__number {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: var(--fs-index);
+  line-height: 1;
+  letter-spacing: calc(2 * var(--u));
+  color: var(--c-gray);
+  font-variant-numeric: tabular-nums;
+}
+
+/* SERVICES.COUNT: one hairline per service; the active one is amber and fills with progress. */
+.services__tabs {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(40 * var(--u));
+  align-items: center;
+}
+
+.services__tab {
+  display: flex;
+  align-items: center;
+  width: calc(70 * var(--u));
+  height: calc(30 * var(--u));
+  justify-content: center;
+}
+
+.services__tab-line {
+  position: relative;
+  display: block;
+  width: calc(30 * var(--u));
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
+  transition:
+    width var(--dur-slow) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.services__tab:hover .services__tab-line {
+  width: calc(40 * var(--u));
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.services__tab.is-active .services__tab-line {
+  width: calc(50 * var(--u));
+  background: rgba(217, 119, 6, 0.4);
+}
+
+.services__tab-progress {
+  position: absolute;
+  inset: -0.5px 0;
+  background: var(--c-amber);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+}
+
+/* ---------------------------------------------------------------- Text --- */
+.services__text {
+  position: absolute;
+  left: calc(369 * var(--u));
+  top: calc(275 * var(--u) + var(--fs-index) / 2 - var(--fs-title) * 0.575);
+  width: calc(560 * var(--u));
+}
+
+/* Service.Title: amber, tracked, one line, at the shared section-title size and
+   vertically centred on the number. The box reaches into the faded edge of the
+   photograph so the longest name ("Reformas integrales") stays on one line. */
+.services__title {
+  width: calc(760 * var(--u));
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: var(--fs-title);
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  color: var(--c-amber);
+  white-space: nowrap;
+  text-shadow: 0 calc(2 * var(--u)) calc(18 * var(--u)) rgba(10, 13, 18, 0.45);
+}
+
+.services__title-text {
+  display: block;
+}
+
+/* Service.Subtitle: 429 wide, tracked body copy. */
+.services__desc {
+  margin: calc(36 * var(--u)) 0 0 calc(4 * var(--u));
+  width: calc(432 * var(--u));
+  font-family: var(--f-body);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  letter-spacing: 0.06em;
+  color: var(--c-gray);
+}
+
+.services__btn {
+  position: relative;
+  margin: calc(40 * var(--u)) 0 0 calc(4 * var(--u));
+}
+
+/* ----------------------------------------------------- Tablet & mobile --- */
+@media (max-width: 1023.98px), (max-height: 559.98px) {
+  .services {
+    height: auto;
+    padding: 0 var(--gutter) 72px;
+  }
+
+  .services__glow {
+    left: -40vw;
+    top: -50vw;
+    width: 110vw;
+    height: 110vw;
+    filter: blur(40px);
+  }
+
+  .services__picture {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin: 0 calc(-1 * var(--gutter));
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+  }
+
+  .services__picture-mask {
+    inset: 0;
+    width: auto;
+    height: auto;
+  }
+
+  .services__stage {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin-top: -56px;
+    display: grid;
+  }
+
+  .services__intro,
+  .services__text,
+  .services__btn,
+  .services__number-wrap,
+  .services__tabs {
+    position: relative;
+    inset: auto;
+  }
+
+  .services__intro {
+    width: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'label label'
+      'num tabs';
+    align-items: center;
+    column-gap: 20px;
+    justify-items: stretch;
+  }
+
+  .services__intro .label {
+    grid-area: label;
+    height: auto;
+  }
+
+  .services__number-wrap {
+    grid-area: num;
+  }
+
+  .services__number {
+    margin-top: 10px;
+    line-height: 1;
+    font-size: clamp(56px, 16vw, 88px);
+  }
+
+  .services__tabs {
+    grid-area: tabs;
+    flex-direction: row;
+    gap: 6px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .services__tab {
+    flex: 1;
+    width: auto;
+    height: 44px;
+  }
+
+  .services__tab-line,
+  .services__tab:hover .services__tab-line,
+  .services__tab.is-active .services__tab-line {
+    width: 100%;
+    height: 2px;
+  }
+
+  .services__text {
+    width: auto;
+    margin-top: 8px;
+  }
+
+  .services__title {
+    width: auto;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    white-space: normal;
+    --swap-align: end;
+  }
+
+  .services__desc {
+    width: auto;
+    max-width: 52ch;
+    margin: 16px 0 0;
+    letter-spacing: 0.04em;
+  }
+
+  .services__btn {
+    justify-self: start;
+    margin: 28px 0 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .services {
+    padding: 0 40px 96px;
+  }
+
+  .services__picture {
+    aspect-ratio: 16 / 9;
+    margin: 0 -40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services__img.is-entering,
+  .services__img.is-leaving,
+  .is-revealed .services__picture-mask {
+    animation-duration: 300ms;
+    animation-name: fade-only;
+  }
+
+  @keyframes fade-only {
+    from {
+      opacity: 0;
+    }
+  }
+}

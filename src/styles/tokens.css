@@ -1,0 +1,135 @@
+/*
+ * Nervaliax — design tokens (source: Figma file "AYCO Instalaciones" › Arquitectura)
+ *
+ * Desktop layout is authored on the 1440 × 900 Figma frame. Every desktop
+ * measurement is written as `calc(N * var(--u))`, where N is the Figma px value
+ * and --u is one design pixel. --u scales the frame so each section fits the
+ * viewport both horizontally and vertically, like the frame in Figma.
+ */
+:root {
+  /* Palette */
+  --c-bg: #141923; /* Fondo principal */
+  --c-bg-deep: #0f131b;
+  --c-bg-section: #131518; /* measured in the Figma renders of Services / Contact */
+  --c-amber-warm: #e06d1f; /* Projects title accent */
+  --c-ink: #111b25;
+  --c-text: #f8f9fa; /* Titulares */
+  --c-white: #ffffff;
+  --c-slate: #475569; /* Líneas finas */
+  --c-gray: #e2e8f0; /* Textos de cuerpo */
+  --c-dark: #1b1b1b; /* Texto sobre ámbar */
+  --c-amber: #d97706; /* Botones y CTA */
+  --c-amber-hover: #e06d1f; /* Hover botones y CTA */
+  --c-amber-deep: #733f03;
+
+  /* Typography */
+  --f-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --f-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  /* Motion — one shared language for the whole site */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-fast: 220ms;
+  --dur-base: 520ms;
+  --dur-slow: 900ms;
+  --dur-reveal: 1000ms;
+  --reveal-shift: 28px;
+
+  /* Glass (Figma: Projects.Card / BTN.PROJECT.REQUEST) */
+  --glass-fill: linear-gradient(90deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(90deg, rgba(23, 43, 54, 0.1), rgba(23, 43, 54, 0.1));
+  --glass-inset: inset -1px -3px 4px 0 rgba(255, 255, 255, 0.4),
+    inset 4px 5px 6px 0 rgba(255, 255, 255, 0.4);
+  --glass-drop: drop-shadow(0 8px 6.5px rgba(0, 0, 0, 0.25));
+
+  /* Fine amber rule used next to labels (Figma: MAIN.TEXT.LINE) */
+  --rule-amber: linear-gradient(
+    90deg,
+    rgba(217, 119, 6, 0.9) 0%,
+    rgba(217, 119, 6, 0.6) 50%,
+    rgba(217, 119, 6, 0.3) 75%,
+    rgba(115, 63, 3, 0.05) 100%
+  );
+
+  /* One Figma pixel (mobile/tablet fall back to 1px) */
+  --u: 1px;
+  --gutter: 20px;
+  /* Side margin shared by the header and the content pages. */
+  --edge: 20px;
+
+  /*
+   * Type scale — the only font sizes used for text on every page. Each role
+   * has one size per device: phones (below), tablets, and the desktop frame,
+   * where sizes follow the 1440 × 900 design (--u) but are capped so they
+   * never balloon on very large screens.
+   */
+  --fs-display: clamp(40px, 10.6vw, 64px); /* h1: hero, page and project titles */
+  --fs-title: clamp(32px, 8.4vw, 48px); /* h2: section titles, featured service / project */
+  --fs-subtitle: clamp(24px, 6.4vw, 32px); /* list headings (services list) */
+  --fs-h3: clamp(18px, 4.8vw, 21px); /* block headings: process steps, values, pager */
+  --fs-card: 16px; /* card titles */
+  --fs-lead: clamp(18px, 4.8vw, 20px); /* introductory paragraph of a page section */
+  --fs-body: 15px; /* every paragraph */
+  --fs-small: 13px; /* meta, form labels, footer, secondary lines */
+  --fs-overline: 12px; /* section labels (SERVICIOS, PROYECTOS…) */
+  --fs-label: 11px; /* small uppercase captions, categories */
+
+  /*
+   * Buttons — one size for every pill button (primary and glass), including the
+   * header and menu CTAs: same height, padding, text and minimum width, so they
+   * line up wherever they appear. 48px keeps a comfortable touch target.
+   */
+  --btn-h: 48px;
+  --btn-px: 22px;
+  --btn-gap: 16px;
+  --btn-fs: 14px;
+  --btn-icon: 14px;
+  --btn-min-w: 236px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --edge: 40px;
+    --fs-display: clamp(52px, 7vw, 72px);
+    --fs-title: clamp(38px, 5.4vw, 54px);
+    --fs-subtitle: clamp(28px, 4vw, 36px);
+    --fs-h3: 21px;
+    --fs-card: 16px;
+    --fs-lead: 20px;
+    --fs-body: 16px;
+    --fs-small: 13px;
+    --fs-overline: 12px;
+    --fs-label: 11px;
+    --btn-h: 50px;
+    --btn-px: 24px;
+    --btn-min-w: 244px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 560px) {
+  :root {
+    /* Fit the 1440 × 900 frame to the viewport (cqw resolves against <main>). */
+    --u: clamp(0.66px, min(100cqw / 1440, 100svh / 900), 1.6px);
+    /* Figma: logo at x = 91, content at x = 95–114. */
+    --edge: max(40px, calc(92 * var(--u)));
+
+    --fs-display: clamp(48px, calc(80 * var(--u)), 112px);
+    --fs-title: clamp(36px, calc(64 * var(--u)), 88px);
+    --fs-subtitle: clamp(26px, calc(40 * var(--u)), 52px);
+    --fs-h3: clamp(18px, calc(21 * var(--u)), 26px);
+    --fs-card: clamp(15px, calc(20 * var(--u)), 24px);
+    --fs-lead: clamp(18px, calc(22 * var(--u)), 28px);
+    --fs-body: clamp(15px, calc(16 * var(--u)), 19px);
+    --fs-small: clamp(12px, calc(13 * var(--u)), 15px);
+    --fs-overline: clamp(12px, calc(14 * var(--u)), 17px);
+    --fs-label: clamp(11px, calc(12 * var(--u)), 14px);
+
+    --btn-h: clamp(46px, calc(50 * var(--u)), 56px);
+    --btn-px: clamp(20px, calc(24 * var(--u)), 28px);
+    --btn-gap: clamp(14px, calc(16 * var(--u)), 18px);
+    --btn-fs: clamp(13px, calc(14 * var(--u)), 16px);
+    --btn-icon: clamp(13px, calc(14 * var(--u)), 16px);
+    --btn-min-w: clamp(236px, calc(244 * var(--u)), 280px);
+  }
+}

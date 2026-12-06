@@ -1,0 +1,112 @@
+/* -------------------------------------------------------------------------- */
+/* Text motion shared by every page (same easing and rhythm as base.css).      */
+/*                                                                            */
+/* .word      — one word in its own clip; the inner span rises into place.    */
+/* .intro     — page headers: children play on mount (CSS only, so the        */
+/*              prerendered page animates before JavaScript runs).            */
+/* .word-reveal / .reveal inside a section with `.is-revealed` (useReveal)    */
+/*              play each time the reader arrives at that section.            */
+/* -------------------------------------------------------------------------- */
+.word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: top;
+}
+
+.word > span {
+  display: inline-block;
+}
+
+/* Page headers ------------------------------------------------------------- */
+.intro .word > span {
+  animation: word-rise 1000ms var(--ease-out) both;
+  animation-delay: calc(var(--w, 0) * 55ms + var(--intro-base, 140ms));
+}
+
+.intro .rise {
+  animation: intro-rise 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 80ms + var(--intro-base, 140ms));
+}
+
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+}
+
+/* In-page sections --------------------------------------------------------- */
+.word-reveal .word > span {
+  transform: translate3d(0, 108%, 0);
+  transition: transform 1000ms var(--ease-out);
+  transition-delay: calc(var(--w, 0) * 55ms + var(--reveal-base, 0ms));
+}
+
+.is-revealed .word-reveal .word > span,
+.is-revealed.word-reveal .word > span,
+.no-js .word-reveal .word > span {
+  transform: none;
+}
+
+/* Page changes (View Transitions API) -------------------------------------- */
+/* The old page sinks and dims, the new one rises in over it; the header is its
+   own layer, so it stays in place. Never both translucent at once, so the
+   page background never shows through. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 650ms var(--ease-in-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 700ms var(--ease-out) 90ms both;
+  }
+
+  ::view-transition-group(site-header) {
+    animation-duration: 400ms;
+  }
+}
+
+@keyframes page-out {
+  to {
+    transform: translate3d(0, -28px, 0) scale(0.985);
+    filter: brightness(0.45);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro .word > span,
+  .intro .rise {
+    animation: intro-fade 300ms linear both;
+  }
+
+  @keyframes intro-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .word-reveal .word > span {
+    transform: none;
+  }
+}

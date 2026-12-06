@@ -1,0 +1,137 @@
+/* Content swap used by Services, Projects and the hero cards.
+   Every layer sits in the same grid cell and is aligned on its own, so the
+   outgoing and incoming versions never push each other around; the cell keeps
+   the size of the largest version (or of the `sizers`). */
+.swap {
+  display: grid;
+  grid-template: 'stack' 1fr / minmax(0, 1fr);
+}
+
+.swap > * {
+  grid-area: stack;
+  min-width: 0;
+  align-self: var(--swap-align, start);
+}
+
+.swap__sizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.swap__layer,
+.swap__inner {
+  display: block;
+}
+
+.swap--mask .swap__layer {
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Sequential, never overlapping: the outgoing version lifts a little and is
+   fully transparent (≈340 ms) before the incoming one rises in from just
+   below its box. Each piece keeps its own stagger (`--swap-delay`), so the
+   number, title and copy still move in order. A short travel keeps every
+   version inside its own box: nothing crosses the label above. */
+.swap--fade .swap__layer.is-entering {
+  animation: swap-fade-in 850ms var(--ease-out) both;
+  animation-delay: calc(var(--swap-delay, 0ms) + 300ms);
+}
+
+.swap--mask .swap__layer.is-entering .swap__inner {
+  animation: swap-mask-in 900ms var(--ease-out) both;
+  animation-delay: calc(var(--swap-delay, 0ms) + 280ms);
+}
+
+.swap__layer.is-leaving {
+  pointer-events: none;
+  animation: swap-fade-out 340ms cubic-bezier(0.4, 0, 0.7, 0.2) both;
+  animation-delay: calc(var(--swap-delay, 0ms) * 0.4);
+}
+
+.swap--mask .swap__layer.is-leaving {
+  animation: none;
+}
+
+.swap--mask .swap__layer.is-leaving .swap__inner {
+  animation: swap-mask-out 340ms cubic-bezier(0.4, 0, 0.7, 0.2) both;
+  animation-delay: calc(var(--swap-delay, 0ms) * 0.4);
+}
+
+@keyframes swap-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--swap-dir, 1) * 16px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes swap-fade-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--swap-dir, 1) * -8px), 0);
+  }
+}
+
+@keyframes swap-mask-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(0, calc(var(--swap-dir, 1) * 42%), 0);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes swap-mask-out {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(0, calc(var(--swap-dir, 1) * -32%), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap .swap__layer.is-entering,
+  .swap .swap__layer.is-entering .swap__inner {
+    animation: swap-reduced-in 240ms linear both;
+  }
+
+  .swap .swap__layer.is-leaving,
+  .swap .swap__layer.is-leaving .swap__inner {
+    animation: swap-reduced-out 160ms linear both;
+  }
+
+  @keyframes swap-reduced-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes swap-reduced-out {
+    to {
+      opacity: 0;
+    }
+  }
+}

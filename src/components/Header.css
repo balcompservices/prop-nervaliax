@@ -1,0 +1,419 @@
+/* Header — Figma MENU, refined: sizes are capped so the bar stays light on large screens. */
+.site-header {
+  --header-h: clamp(76px, calc(104 * var(--u)), 96px);
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-h);
+  pointer-events: none;
+  transition: height var(--dur-slow) var(--ease-out);
+  view-transition-name: site-header;
+}
+
+/* Glass backdrop that fades in once the page scrolls (the header persists across sections and pages). */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 25, 35, 0.82), rgba(20, 25, 35, 0.6));
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.07);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  --header-h: 68px;
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
+.site-header__inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--edge);
+  pointer-events: auto;
+  animation: header-in 1100ms var(--ease-out) 150ms both;
+  z-index: 2;
+}
+
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+}
+
+.site-header__logo {
+  display: block;
+  /* Wide logo (≈ 5.7 : 1): wide enough for its tagline to stay legible. */
+  width: clamp(156px, calc(196 * var(--u)), 216px);
+  margin-top: 0;
+  transform-origin: left center;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-fast) linear;
+}
+
+.site-header__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.site-header__logo:hover {
+  opacity: 0.85;
+}
+
+.is-scrolled .site-header__logo {
+  transform: scale(0.88);
+}
+
+/* ---------------------------------------------------------------- Nav --- */
+/* Floating glass rail with a sliding highlight under the current section / page. */
+.site-nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.site-nav ul {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 100px;
+  background: rgba(17, 22, 31, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+.site-nav ul::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: var(--ind-w, 0px);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 14px rgba(0, 0, 0, 0.18);
+  transform: translateX(var(--ind-x, 0px));
+  opacity: 0;
+  transition:
+    transform 600ms var(--ease-out),
+    width 600ms var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.site-nav ul.has-indicator::before {
+  opacity: 1;
+}
+
+.site-nav a {
+  position: relative;
+  display: block;
+  padding: 0 18px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 100px;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.site-nav a:hover,
+.site-nav a.is-active {
+  color: var(--c-white);
+}
+
+/* Small amber point under the active link. */
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--c-amber);
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.site-nav a.is-active::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- CTA --- */
+/* "Solicitar presupuesto": amber-rimmed glass pill; fills amber on hover. Same
+   height, text size and minimum width as every other button (tokens.css). */
+.site-header__cta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--btn-gap);
+  height: var(--btn-h);
+  padding: 0 calc((var(--btn-h) - var(--cta-icon)) / 2 - 1px) 0 var(--btn-px);
+  border-radius: 100px;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: var(--btn-fs);
+  letter-spacing: 0.02em;
+  color: var(--c-white);
+  white-space: nowrap;
+  background: rgba(217, 119, 6, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  --cta-icon: calc(var(--btn-h) - 12px);
+  min-width: var(--btn-min-w);
+  justify-content: space-between;
+}
+
+.site-header__cta-icon {
+  display: grid;
+  place-items: center;
+  width: var(--cta-icon);
+  height: var(--cta-icon);
+  border-radius: 50%;
+  background: var(--c-amber);
+  color: var(--c-dark);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.site-header__cta-icon .arrow {
+  width: var(--btn-icon);
+}
+
+.site-header__cta:hover {
+  background-color: var(--c-amber);
+  border-color: var(--c-amber);
+  color: var(--c-dark);
+  box-shadow: 0 10px 28px rgba(217, 119, 6, 0.28);
+}
+
+.site-header__cta:hover .site-header__cta-icon {
+  background: var(--c-dark);
+  color: var(--c-amber);
+  transform: rotate(-45deg);
+}
+
+.site-header__cta:active {
+  transform: scale(0.98);
+}
+
+/* Narrow desktops: tighter rail so logo, nav and CTA never touch. */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .site-nav a {
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+
+/* ---------------------------------------------------------- Mobile menu --- */
+.menu-toggle,
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 1023.98px), (max-height: 559.98px) {
+  .site-header,
+  .site-header.is-scrolled {
+    --header-h: 72px;
+  }
+
+  .site-header__inner {
+    gap: 12px;
+  }
+
+  .site-header__logo {
+    position: relative;
+    z-index: 2;
+    width: 150px;
+    margin-top: 0;
+  }
+
+  .is-scrolled .site-header__logo {
+    transform: none;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-header__cta {
+    position: relative;
+    z-index: 2;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .is-menu-open .site-header__cta {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .menu-toggle {
+    --size: 44;
+    position: relative;
+    z-index: 2;
+    display: inline-grid;
+    width: 44px;
+    height: 44px;
+  }
+
+  .menu-toggle__lines,
+  .menu-toggle__lines::before {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .menu-toggle__lines {
+    position: relative;
+    transform: translateY(-3px);
+  }
+
+  .menu-toggle__lines::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+  }
+
+  .is-menu-open .menu-toggle__lines {
+    transform: rotate(45deg);
+  }
+
+  .is-menu-open .menu-toggle__lines::before {
+    transform: translateY(-6px) rotate(-90deg);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 112px var(--edge) calc(32px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 60% at 0% 0%, rgba(217, 119, 6, 0.14), transparent 60%),
+      var(--c-bg);
+    pointer-events: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      visibility 0s linear var(--dur-base);
+  }
+
+  .is-menu-open .mobile-menu {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      visibility 0s;
+  }
+
+  .mobile-menu li {
+    border-bottom: 1px solid rgba(71, 85, 105, 0.45);
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 600ms var(--ease-out);
+    transition-delay: calc(var(--i) * 60ms + 80ms);
+  }
+
+  .is-menu-open .mobile-menu li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-menu li a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 0;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: var(--fs-subtitle);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--c-text);
+  }
+
+  .mobile-menu li a[aria-current] {
+    color: var(--c-amber);
+  }
+
+  .mobile-menu__index {
+    flex: none;
+    width: 2.6em;
+    font-size: var(--fs-label);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--c-amber);
+  }
+
+  .mobile-menu__cta {
+    align-self: flex-start;
+  }
+
+  html.menu-open {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 539.98px) {
+  .site-header__cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__inner {
+    animation: none;
+  }
+
+  .site-nav ul::before {
+    transition: opacity var(--dur-base) linear;
+  }
+}

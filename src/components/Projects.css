@@ -1,0 +1,624 @@
+/* PROJECTS — Figma frame 18:29 (1440 × 900). */
+.projects {
+  position: relative;
+  height: calc(900 * var(--u));
+  overflow: clip;
+  background: var(--c-bg-section);
+  isolation: isolate;
+}
+
+/* Card slots (Figma: Project.2 / Project.3 / Project.4 + one parked off-canvas). */
+.projects [data-q='0'] {
+  --cx: 620;
+  --cw: 370;
+}
+.projects [data-q='1'] {
+  --cx: 1010;
+  --cw: 310;
+}
+.projects [data-q='2'] {
+  --cx: 1340;
+  --cw: 310;
+}
+.projects [data-q='3'] {
+  --cx: 1670;
+  --cw: 310;
+}
+
+/* ------------------------------------------------------------ Background --- */
+.projects__bg,
+.projects__bg-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.projects__bg {
+  z-index: -2;
+}
+
+.projects__bg-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Crossfade states (useCrossfade): a new background stays invisible until decoded. */
+.projects__bg-layer.is-pending,
+.projects__bg-layer.is-preload {
+  opacity: 0;
+}
+
+.projects__bg-layer.is-entering {
+  animation: projects-bg-fade 1400ms var(--ease-out) both;
+}
+
+.projects__bg-layer.is-entering img {
+  animation: projects-bg-settle 1800ms var(--ease-out) both;
+}
+
+/* The featured image grows out of the card that was clicked / came next. */
+.projects__bg-layer.is-entering.from-card {
+  animation: projects-bg-grow 1400ms var(--ease-in-out) both;
+}
+
+.projects__bg-layer.is-leaving img {
+  animation: projects-bg-recede 1400ms var(--ease-in-out) both;
+}
+
+@keyframes projects-bg-grow {
+  from {
+    clip-path: inset(
+      calc(360 * var(--u)) calc(100% - (var(--cx) + var(--cw)) * var(--u)) calc(100% - 730 * var(--u))
+        calc(var(--cx) * var(--u)) round calc(20 * var(--u))
+    );
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+@keyframes projects-bg-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes projects-bg-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes projects-bg-recede {
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* Figma: Effect (full, #141923 at 10%) + Effect (635 wide left gradient). */
+.projects__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Figma's left gradient, a little deeper and wider: some photographs (light
+     walls, bright kitchens) need it for the copy to stay legible. */
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.62) 35%, rgba(0, 0, 0, 0.38) 68%, rgba(0, 0, 0, 0) 100%)
+      top left / calc(760 * var(--u)) 100% no-repeat,
+    rgba(20, 25, 35, 0.14);
+}
+
+/* ----------------------------------------------------------------- Stage --- */
+.projects__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.projects__label {
+  position: absolute;
+  left: calc(114 * var(--u));
+  top: calc(311 * var(--u));
+  height: calc(25 * var(--u));
+}
+
+.projects__info {
+  position: absolute;
+  left: calc(114 * var(--u));
+  top: calc(360 * var(--u));
+  width: calc(460 * var(--u));
+}
+
+.projects__title {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: var(--fs-title);
+  line-height: 1.1;
+  letter-spacing: calc(-1 * var(--u));
+  color: var(--c-text);
+  text-shadow: 2px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.projects__title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.projects__title-accent {
+  color: var(--c-amber-warm);
+}
+
+/* Project.1.Des: 407px column; the box keeps the height of the longest copy (sizers). */
+.projects__desc {
+  --swap-align: start;
+  margin-left: calc(7 * var(--u));
+  width: calc(407 * var(--u));
+  font-family: var(--f-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--c-gray);
+  /* Some project photos are much brighter than the design's: a soft halo keeps the copy legible. */
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.55),
+    0 0 calc(16 * var(--u)) rgba(0, 0, 0, 0.45);
+}
+
+.projects__btn {
+  position: absolute;
+  left: calc(121 * var(--u));
+  top: calc(677 * var(--u));
+}
+
+/* Project.Count: number + progress hairline. */
+.projects__count {
+  position: absolute;
+  left: calc(121 * var(--u));
+  top: calc(798 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(15 * var(--u));
+  height: calc(29 * var(--u));
+}
+
+.projects__count-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(6 * var(--u));
+  width: calc(60 * var(--u));
+  white-space: nowrap;
+}
+
+.projects__count-number {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--fs-lead);
+  line-height: calc(29 * var(--u));
+  color: var(--c-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.projects__count-total {
+  font-family: var(--f-display);
+  font-size: var(--fs-small);
+  color: rgba(226, 232, 240, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.projects__count-line {
+  position: relative;
+  width: calc(150 * var(--u));
+  height: 1.2px;
+  background: rgba(226, 232, 240, 0.55);
+  overflow: hidden;
+}
+
+.projects__count-progress {
+  position: absolute;
+  inset: 0;
+  background: var(--c-amber);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+}
+
+/* Previous / next, centred in the section (2 × 40 + 19 gap). */
+.projects__nav {
+  position: absolute;
+  left: calc(50% - 49.5 * var(--u));
+  top: calc(793 * var(--u));
+  display: flex;
+  gap: calc(19 * var(--u));
+}
+
+/* ----------------------------------------------------------------- Cards --- */
+.projects__cards {
+  position: absolute;
+  inset: calc(360 * var(--u)) 0 auto 0;
+  height: calc(370 * var(--u));
+  /* The strip spans the full width (cards slide in from the right): only the cards
+     themselves take clicks, so the "Ver proyecto" button under it stays usable. */
+  pointer-events: none;
+}
+
+.project-card-slot:not([data-q='3']):not(.is-ghost) {
+  pointer-events: auto;
+}
+
+.project-card-slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: calc(var(--cw) * var(--u));
+  height: 100%;
+  transform: translate3d(calc(var(--cx) * var(--u)), 0, 0);
+  transition:
+    transform 1150ms var(--ease-out),
+    width 1150ms var(--ease-out),
+    opacity 700ms var(--ease-out);
+  transition-delay: calc(var(--q, 0) * 60ms + 120ms);
+}
+
+@starting-style {
+  .project-card-slot {
+    opacity: 0;
+    transform: translate3d(calc((var(--cx) + 90) * var(--u)), 0, 0);
+  }
+}
+
+.project-card-slot[data-q='3'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.project-card-slot.is-ghost {
+  z-index: 0;
+  transition: none;
+  pointer-events: none;
+  animation: project-ghost-out 650ms var(--ease-out) both;
+}
+
+@keyframes project-ghost-out {
+  to {
+    opacity: 0;
+    transform: translate3d(calc(var(--cx) * var(--u)), 0, 0) scale(1.03);
+  }
+}
+
+.project-card {
+  position: relative;
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(20 * var(--u));
+  overflow: hidden;
+  isolation: isolate;
+  text-align: left;
+  color: var(--c-white);
+  /* Project.n.BG drop shadow */
+  box-shadow: 0 calc(8 * var(--u)) calc(13 * var(--u)) rgba(0, 0, 0, 0.25);
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+
+.project-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1400ms var(--ease-out);
+}
+
+/* Project.n.BG — white 10% veil with warm inner highlights (glass rim). */
+.project-card__glass {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset calc(-1 * var(--u)) calc(-3 * var(--u)) calc(4 * var(--u)) rgba(253, 242, 224, 0.4),
+    inset calc(4 * var(--u)) calc(5 * var(--u)) calc(6 * var(--u)) rgba(253, 242, 224, 0.4);
+  transition: background-color var(--dur-slow) var(--ease-out);
+}
+
+/* Project.n.Effect: 120 tall legibility band at the bottom. */
+.project-card__effect {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(120 * var(--u));
+  background: linear-gradient(180deg, rgba(20, 25, 35, 0) 0%, rgba(20, 25, 35, 0.45) 45%, rgba(20, 25, 35, 0.75) 100%);
+}
+
+/* Project.n.Text at (31, 280): category / title / location. */
+.project-card__text {
+  position: absolute;
+  z-index: 2;
+  left: calc(31 * var(--u));
+  top: calc(280 * var(--u));
+  right: calc(70 * var(--u));
+  display: flex;
+  flex-direction: column;
+  font-family: var(--f-display);
+}
+
+.project-card__category {
+  font-weight: 500;
+  font-size: var(--fs-label);
+  line-height: calc(25 * var(--u));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-amber);
+  white-space: nowrap;
+}
+
+.project-card__title {
+  font-weight: 500;
+  font-size: var(--fs-card);
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.project-card__location {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(5 * var(--u));
+  margin-top: calc(8 * var(--u));
+  font-weight: 400;
+  font-size: var(--fs-label);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.project-card__location svg {
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+}
+
+/* The whole card features the project; the arrow (above it) opens the project page. */
+.project-card__select {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+
+.project-card__select:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Project.n.Btn: 30px glass disc. */
+.project-card__btn {
+  --size: 30;
+  position: absolute;
+  z-index: 4;
+  right: calc(24.5 * var(--u) + (var(--cw) - 310) / 6 * var(--u));
+  top: calc(303 * var(--u));
+}
+
+.project-card:hover .project-card__img {
+  transform: scale(1.06);
+}
+
+.project-card:hover .project-card__glass {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.project-card:hover .project-card__btn {
+  background-color: rgba(217, 119, 6, 0.9);
+}
+
+.project-card:hover {
+  transform: translateY(calc(-6 * var(--u)));
+  box-shadow: 0 calc(22 * var(--u)) calc(40 * var(--u)) rgba(0, 0, 0, 0.35);
+}
+
+/* ------------------------------------------------------ Tablet & mobile --- */
+/* Same composition as on desktop, adapted: the featured project's photograph is
+   the section's background and changes with it (it grows out of the card on
+   desktop, cross-fades here). It is a band at the top, in proportions close to
+   the photographs themselves so they are not over-zoomed, fading into the
+   section; the copy starts over its faded lower edge. */
+@media (max-width: 1023.98px), (max-height: 559.98px) {
+  .projects {
+    --photo: min(112vw, 68svh);
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--photo) - 120px) 0 56px;
+  }
+
+  .projects__bg {
+    inset: 0 0 auto 0;
+    height: var(--photo);
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  }
+
+  .projects [data-q='0'] {
+    --cx: 20;
+    --cw: 220;
+  }
+  .projects [data-q='1'] {
+    --cx: 252;
+    --cw: 190;
+  }
+  .projects [data-q='2'] {
+    --cx: 454;
+    --cw: 190;
+  }
+  .projects [data-q='3'] {
+    --cx: 656;
+    --cw: 190;
+  }
+
+  .projects__bg-layer.is-entering.from-card {
+    animation: projects-bg-fade 1200ms var(--ease-out) both;
+  }
+
+  /* Header legibility at the top; the copy area darkens before the text starts. */
+  .projects__shade {
+    inset: 0 0 auto 0;
+    height: var(--photo);
+    background:
+      linear-gradient(180deg, rgba(10, 13, 18, 0.55) 0, rgba(10, 13, 18, 0) 120px),
+      linear-gradient(180deg, rgba(19, 21, 24, 0) 45%, rgba(19, 21, 24, 0.55) 72%, rgba(19, 21, 24, 0.85) 100%);
+  }
+
+  .projects__stage {
+    position: relative;
+    inset: auto;
+    padding: 0 var(--gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects__label,
+  .projects__info,
+  .projects__btn,
+  .projects__count,
+  .projects__nav,
+  .projects__cards {
+    position: relative;
+    inset: auto;
+  }
+
+  .projects__label {
+    height: auto;
+  }
+
+  .projects__info {
+    width: auto;
+    margin-top: 14px;
+  }
+
+  .projects__title {
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+
+  .projects__desc {
+    width: auto;
+    max-width: 52ch;
+    margin: 16px 0 0;
+    line-height: 1.65;
+  }
+
+  .projects__btn {
+    justify-self: start;
+    margin-top: 24px;
+  }
+
+  .projects__cards {
+    order: 5;
+    height: 250px;
+    margin: 32px calc(-1 * var(--gutter)) 0;
+  }
+
+  .project-card-slot[data-q='2'] {
+    opacity: 0.6;
+  }
+
+  .project-card__text {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 16px;
+  }
+
+  .project-card__title {
+    white-space: normal;
+  }
+
+  .project-card__category {
+    line-height: 1.6;
+  }
+
+  .project-card__btn {
+    --size: 36;
+    top: 12px;
+    right: 12px;
+  }
+
+  .projects__count {
+    order: 6;
+    margin-top: 28px;
+    height: 44px;
+  }
+
+  .projects__count-text {
+    width: auto;
+  }
+
+  .projects__count-line {
+    width: min(30vw, 150px);
+  }
+
+  .projects__nav {
+    order: 7;
+    justify-self: center;
+    margin-top: 16px;
+    gap: 12px;
+  }
+
+  .projects__nav .btn-circle {
+    --size: 44;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .projects {
+    --photo: min(68vw, 60svh);
+  }
+
+  .projects__stage {
+    padding: 0 40px;
+  }
+
+  .projects [data-q='0'] {
+    --cx: 40;
+    --cw: 300;
+  }
+  .projects [data-q='1'] {
+    --cx: 360;
+    --cw: 260;
+  }
+  .projects [data-q='2'] {
+    --cx: 640;
+    --cw: 260;
+  }
+  .projects [data-q='3'] {
+    --cx: 920;
+    --cw: 260;
+  }
+
+  .projects__cards {
+    height: 320px;
+    margin: 40px -40px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects__bg-layer.is-entering,
+  .projects__bg-layer.is-entering.from-card {
+    animation: projects-bg-fade 300ms linear both;
+  }
+
+  .projects__bg-layer.is-entering img,
+  .projects__bg-layer.is-leaving img {
+    animation: none;
+  }
+
+  .project-card-slot {
+    transition-duration: 1ms;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
